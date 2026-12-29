@@ -2,14 +2,9 @@
 
 **A Pre-Transaction Fraud Warning System for the Stellar Network**
 
-Gryd Lock screens a Stellar transaction for fraud risk *before the user signs it* and warns them
-if the destination address or asset looks dangerous. It is a browser extension that hooks the
-wallet signing flow, reads the unsigned transaction, requests an on-chain risk score, and shows a
-clear four-tier warning. It never blocks a transaction — it warns, and the user decides.
+Gryd Lock reviews unsigned Stellar transactions in a Chromium extension before they reach a supported wallet. It shows operation details, highlights sensitive changes, and lets users cancel or continue. Destination scoring is optional and off by default.
 
-> **Status:** Design and early-build phase. The architecture and warning UX are defined; the
-> detection intelligence is provided by a pluggable external risk oracle and is not yet wired to a
-> live source. This README describes the system's design and roadmap, not a finished product.
+**Testnet preview.** [Run the extension demo](https://github.com/Gryd-lock/grydlock-extension#try-it) using unsigned XDR and a simulated wallet. The [Soroban reference contract](https://github.com/Gryd-lock/grydlock-oracle-adapter/tree/main/contract) serves fixed synthetic scores. These cannot establish whether a real address is safe.
 
 ## Overview
 
@@ -109,35 +104,16 @@ The build follows five phases, ordered so that nothing is written before its fou
 - **Comprehension**: whether non-expert users correctly interpret and act on each tier. A warning
   nobody understands provides no protection.
 
-## Project Status
+## Project status
 
-Gryd Lock is in the **design and early-build phase**.
-
-- ✅ Architecture, warning tiers, and interception strategy defined
-- ✅ Warning UI exists as an early stub driven by hardcoded scores
-- ⬜ Real transaction interception — not yet built
-- ⬜ Live oracle connection — not yet built
-- ⬜ No functional fraud detection is claimed at this stage
-
-This is deliberately honest: a pre-signing warning layer is only as good as the intelligence behind
-it, and that intelligence is not yet live.
+The extension intercepts supported Freighter and Albedo requests. It decodes the transaction locally and marks effects it cannot verify. The reference registry contains 12 test records. The [testkit](https://github.com/Gryd-lock/grydlock-testkit) has 73 synthetic destinations and 41 transaction fixtures. Missing registry coverage is expected.
 
 ## Roadmap
 
-- [x] Lock the build form (browser extension) and the first target wallet (Freighter)
-- [x] Build the smallest working version: an extension popup that renders one score across the
-      four tiers (early stub)
-- [ ] Wire the oracle adapter against a stub score on testnet; confirm the query path end to end
-      before touching real interception
-- [ ] Implement Freighter signing interception: proxy `signTransaction`, decode the XDR, extract
-      the destination, and route it through the adapter
-- [ ] Connect the adapter to a live on-chain risk oracle and replace stub scores with real ones
-- [ ] Run the testnet evaluation and tune warning tiers against the false-positive target
-- [ ] Generalise interception beyond Freighter once the pattern holds
-
-**Recommendation:** do not implement real interception until the oracle adapter returns a real score
-from testnet. Interception without a working risk source is a warning system with nothing to warn
-about.
+1. Verify the browser and adapter against the same testnet contract on every release.
+2. Evaluate a documented source of independent risk reports, including expiry, corrections and removal requests.
+3. Measure false positives on held-out data and publish the limitations alongside results.
+4. Conduct consent-based usability tests with wallet users before making protection claims.
 
 ## Tech Stack
 
@@ -176,15 +152,3 @@ about.
 *Gryd Lock is a standalone Stellar ecosystem project. Risk intelligence lives on-chain behind a
 pluggable oracle interface; warning logic lives in the user's browser; no transaction is ever
 blocked without the user's explicit consent.*
-
-
-<!--
-
-**Here are some ideas to get you started:**
-
-🙋‍♀️ A short introduction - what is your organization all about?
-🌈 Contribution guidelines - how can the community get involved?
-👩‍💻 Useful resources - where can the community find your docs? Is there anything else the community should know?
-🍿 Fun facts - what does your team eat for breakfast?
-🧙 Remember, you can do mighty things with the power of [Markdown](https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
--->
