@@ -106,7 +106,9 @@ The build follows five phases, ordered so that nothing is written before its fou
 
 ## Project status
 
-The extension intercepts supported Freighter and Albedo requests. It decodes the transaction locally and marks effects it cannot verify. The reference registry contains 12 test records. The [testkit](https://github.com/Gryd-lock/grydlock-testkit) has 73 synthetic destinations and 41 transaction fixtures. Missing registry coverage is expected.
+The extension intercepts supported Freighter and Albedo requests. It decodes the transaction locally and marks effects it cannot verify. The [reference registry](https://github.com/Gryd-lock/grydlock-oracle-adapter/blob/main/contract/deployments/testnet.json) contains 73 synthetic records. The [testkit](https://github.com/Gryd-lock/grydlock-testkit) has 73 synthetic destinations and 41 transaction fixtures. The [testnet evaluation](https://github.com/Gryd-lock/grydlock-testkit/blob/main/reports/expanded-registry.md) covers 113 of 114 examples. The balance claim with no identifiable counterparty remains unscored.
+
+On mainnet, users can separately opt into live StellarExpert directory warnings for accounts, issuers and contracts. The provider sees the checked identifiers. The extension treats an unlisted destination as unknown. These checks do not rely on the synthetic registry.
 
 ## Roadmap
 
@@ -149,6 +151,16 @@ The extension intercepts supported Freighter and Albedo requests. It decodes the
 
 ---
 
-*Gryd Lock is a standalone Stellar ecosystem project. Risk intelligence lives on-chain behind a
-pluggable oracle interface; warning logic lives in the user's browser; no transaction is ever
-blocked without the user's explicit consent.*
+*Gryd Lock is an independent Stellar project. Local transaction checks work offline. The public directory and the testnet registry are optional sources with separate trust and privacy implications.*
+
+## Contributor priorities
+
+Start with one issue in the table. Check for an existing assignment or linked pull request first. Each contribution should include a reproducible example and a regression test. Use synthetic data when sharing transaction examples.
+
+| Area | Next work | Evidence for review |
+| --- | --- | --- |
+| Testkit | [Look-alike issuers](https://github.com/Gryd-lock/grydlock-testkit/issues/97) and [address poisoning](https://github.com/Gryd-lock/grydlock-testkit/issues/98) | Pair every risky fixture with a clean control and document expected outcomes. |
+| Extension | [Trustline flags](https://github.com/Gryd-lock/grydlock-extension/issues/203) and [wallet confirmation](https://github.com/Gryd-lock/grydlock-extension/issues/282) | Show which account is affected and how a user verifies the signing request. |
+| Accessibility | [Browser checks](https://github.com/Gryd-lock/grydlock-extension/issues/266) | Exercise keyboard navigation and automated accessibility checks in all warning states. |
+| Oracle operations | [Contract expiry monitoring](https://github.com/Gryd-lock/grydlock-oracle-adapter/issues/127) and [cancellation](https://github.com/Gryd-lock/grydlock-oracle-adapter/issues/126) | Demonstrate failure and recovery without treating unavailable scores as zero. |
+| Contract policy | [Interface upgrades](https://github.com/Gryd-lock/grydlock-oracle-adapter/issues/129) | Test version mismatch and document how clients migrate. |
